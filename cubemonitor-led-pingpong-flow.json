@@ -1,0 +1,431 @@
+[
+  {
+    "id": "a620f8938d5345af",
+    "type": "tab",
+    "label": "LED PingPong F401",
+    "disabled": false,
+    "info": "Pemantauan melalui SWD."
+  },
+  {
+    "id": "470365bd01a64f4f",
+    "type": "ui_tab",
+    "name": "LED PingPong F401",
+    "icon": "dashboard",
+    "disabled": false,
+    "hidden": false,
+    "order": 2
+  },
+  {
+    "id": "bca9182fe0974917",
+    "type": "ui_group",
+    "name": "Akuisisi",
+    "tab": "470365bd01a64f4f",
+    "order": 1,
+    "disp": true,
+    "width": 22,
+    "collapse": false
+  },
+  {
+    "id": "c252cc3b36dd4730",
+    "type": "ui_group",
+    "name": "Potensiometer dan LED",
+    "tab": "470365bd01a64f4f",
+    "order": 2,
+    "disp": true,
+    "width": 11,
+    "collapse": false
+  },
+  {
+    "id": "5a09b399e3364d4b",
+    "type": "ui_group",
+    "name": "OLED",
+    "tab": "470365bd01a64f4f",
+    "order": 3,
+    "disp": true,
+    "width": 11,
+    "collapse": false
+  },
+  {
+    "id": "4c5910f50d264608",
+    "type": "probe",
+    "probeid": "",
+    "probename": "",
+    "protocol": "SWD",
+    "frequency": "1.8 MHz - Default",
+    "probeproperty": "",
+    "probeversion": "",
+    "connectionType": "p2p",
+    "nickname": "LED PingPong ST-LINK"
+  },
+  {
+    "id": "beb078ae7ce24496",
+    "type": "exe-config",
+    "name": "LED PingPong F401",
+    "exefile": "",
+    "exefolder": "",
+    "exevariablelist": [
+      {
+        "address": "0x2000005c",
+        "name": "pot_adc_raw",
+        "type": 5,
+        "checked": true
+      },
+      {
+        "address": "0x20000058",
+        "name": "led_pwm_permille",
+        "type": 5,
+        "checked": true
+      },
+      {
+        "address": "0x2000000c",
+        "name": "ledInterval",
+        "type": 5,
+        "checked": true
+      },
+      {
+        "address": "0x2000007c",
+        "name": "oled_frame_count",
+        "type": 5,
+        "checked": true
+      },
+      {
+        "address": "0x20000080",
+        "name": "oled_online",
+        "type": 1,
+        "checked": true
+      }
+    ],
+    "expand": false,
+    "filename": "LED_PingPong_F401.elf",
+    "exeModifiedTime": 0,
+    "configLastUpdate": 0
+  },
+  {
+    "id": "1b69e825593848d0",
+    "type": "ui_button",
+    "z": "a620f8938d5345af",
+    "name": "",
+    "group": "bca9182fe0974917",
+    "order": 3,
+    "width": 7,
+    "height": 1,
+    "passthru": false,
+    "label": "Clear Graphs",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "payload": "",
+    "payloadType": "str",
+    "topic": "clear",
+    "x": 430,
+    "y": 380,
+    "wires": [
+      [
+        "08bcde0babf646d6",
+        "568cffdb57a24e20",
+        "3b43243e361743b3",
+        "427afbc49b734ad2",
+        "fa71312da2954b56"
+      ]
+    ]
+  },
+  {
+    "id": "256bea2bb8644947",
+    "type": "ui_button",
+    "z": "a620f8938d5345af",
+    "name": "",
+    "group": "bca9182fe0974917",
+    "order": 1,
+    "width": 7,
+    "height": 1,
+    "passthru": false,
+    "label": "START Acquisition",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "payload": "",
+    "payloadType": "str",
+    "topic": "start",
+    "x": 110,
+    "y": 80,
+    "wires": [
+      [
+        "2718a0f41a454201"
+      ]
+    ]
+  },
+  {
+    "id": "ecd7b3347ace4322",
+    "type": "ui_button",
+    "z": "a620f8938d5345af",
+    "name": "",
+    "group": "bca9182fe0974917",
+    "order": 2,
+    "width": 7,
+    "height": 1,
+    "passthru": true,
+    "label": "STOP Acquisition",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "payload": "",
+    "payloadType": "str",
+    "topic": "stop",
+    "x": 110,
+    "y": 160,
+    "wires": [
+      [
+        "2718a0f41a454201"
+      ]
+    ]
+  },
+  {
+    "id": "2718a0f41a454201",
+    "type": "variables",
+    "z": "a620f8938d5345af",
+    "groupname": "LED PingPong F401",
+    "accesspoint": 0,
+    "execonfig": "beb078ae7ce24496",
+    "variablelist": [],
+    "triggerstartmode": "manual",
+    "triggername": "",
+    "triggerthreshold": "0",
+    "frequency": "20",
+    "frequencyType": "custom",
+    "snapshotheader": "",
+    "mode": "direct",
+    "lastImportedTime": 1796365422957,
+    "openStatus": true,
+    "x": 330,
+    "y": 120,
+    "wires": [
+      [
+        "797d0c7e774c466d"
+      ],
+      [
+        "505ce12a965540f2"
+      ]
+    ]
+  },
+  {
+    "id": "797d0c7e774c466d",
+    "type": "acquisition out",
+    "z": "a620f8938d5345af",
+    "name": "ST-LINK Out",
+    "probeconfig": "4c5910f50d264608",
+    "x": 540,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "505ce12a965540f2",
+    "type": "ui_toast",
+    "z": "a620f8938d5345af",
+    "position": "top right",
+    "displayTime": "3",
+    "highlight": "",
+    "sendall": true,
+    "outputs": 0,
+    "ok": "OK",
+    "cancel": "",
+    "raw": false,
+    "topic": "",
+    "name": "",
+    "x": 550,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "6299a15bfe3f4f91",
+    "type": "acquisition in",
+    "z": "a620f8938d5345af",
+    "name": "ST-LINK In",
+    "probeconfig": "4c5910f50d264608",
+    "x": 130,
+    "y": 280,
+    "wires": [
+      [
+        "9321f33579204dce"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "9321f33579204dce",
+    "type": "processing",
+    "z": "a620f8938d5345af",
+    "groupname": "LED PingPong F401",
+    "groupid": "2718a0f41a454201",
+    "expressions": [],
+    "statistics": [],
+    "logmode": "no",
+    "x": 390,
+    "y": 280,
+    "wires": [
+      [
+        "114a6e5170564807"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "114a6e5170564807",
+    "type": "switch",
+    "z": "a620f8938d5345af",
+    "name": "Saluran grafik",
+    "property": "payload.variablename",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "pot_adc_raw",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "led_pwm_permille",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "ledInterval",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "oled_frame_count",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "oled_online",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 6,
+    "x": 560,
+    "y": 280,
+    "wires": [
+      [
+        "08bcde0babf646d6"
+      ],
+      [
+        "568cffdb57a24e20"
+      ],
+      [
+        "3b43243e361743b3"
+      ],
+      [
+        "427afbc49b734ad2"
+      ],
+      [
+        "fa71312da2954b56"
+      ],
+      [
+        "08bcde0babf646d6",
+        "568cffdb57a24e20",
+        "3b43243e361743b3",
+        "427afbc49b734ad2",
+        "fa71312da2954b56"
+      ]
+    ]
+  },
+  {
+    "id": "08bcde0babf646d6",
+    "type": "ui_chartst",
+    "z": "a620f8938d5345af",
+    "group": "c252cc3b36dd4730",
+    "name": "Potensiometer ADC (0\u20134095)",
+    "order": 1,
+    "width": 11,
+    "height": 4,
+    "chartType": "line",
+    "curveType": "step after",
+    "duration": "30",
+    "ymin": "0",
+    "ymax": "4095",
+    "x": 800,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "568cffdb57a24e20",
+    "type": "ui_chartst",
+    "z": "a620f8938d5345af",
+    "group": "c252cc3b36dd4730",
+    "name": "Duty cycle PWM (\u2030)",
+    "order": 2,
+    "width": 11,
+    "height": 4,
+    "chartType": "line",
+    "curveType": "step after",
+    "duration": "30",
+    "ymin": "0",
+    "ymax": "1000",
+    "x": 800,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "3b43243e361743b3",
+    "type": "ui_chartst",
+    "z": "a620f8938d5345af",
+    "group": "c252cc3b36dd4730",
+    "name": "Jeda antar-LED (ms)",
+    "order": 3,
+    "width": 11,
+    "height": 4,
+    "chartType": "line",
+    "curveType": "step after",
+    "duration": "30",
+    "ymin": "0",
+    "ymax": "1000",
+    "x": 800,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "427afbc49b734ad2",
+    "type": "ui_chartst",
+    "z": "a620f8938d5345af",
+    "group": "5a09b399e3364d4b",
+    "name": "Frame OLED selesai",
+    "order": 4,
+    "width": 11,
+    "height": 6,
+    "chartType": "line",
+    "curveType": "step after",
+    "duration": "30",
+    "ymin": "",
+    "ymax": "",
+    "x": 800,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "fa71312da2954b56",
+    "type": "ui_chartst",
+    "z": "a620f8938d5345af",
+    "group": "5a09b399e3364d4b",
+    "name": "Respons OLED (0 / 1)",
+    "order": 5,
+    "width": 11,
+    "height": 4,
+    "chartType": "line",
+    "curveType": "step after",
+    "duration": "30",
+    "ymin": "0",
+    "ymax": "1",
+    "x": 800,
+    "y": 560,
+    "wires": []
+  }
+]

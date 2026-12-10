@@ -1,0 +1,10 @@
+/Debug/
+/Backups/
+/docs/
+/output/
+*.o
+*.d
+*.elf
+*.bin
+*.map
+.DS_Store
